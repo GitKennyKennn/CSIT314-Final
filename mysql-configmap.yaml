@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mysql-configmap
+data:
+  MYSQL_DATABASE: db_example
+  MYSQL_USER: webapp
+  MYSQL_HOST: mysql
+  MYSQL_PORT: "3306"
+
+
+
+
+
+
+
+
+
+
+
+
