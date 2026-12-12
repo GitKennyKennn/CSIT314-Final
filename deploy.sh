@@ -1,9 +1,14 @@
+
+
 #!/bin/bash
 set -e
 
 cd "$(dirname "$0")"
 
 echo "Starting Kubernetes deployment..."
+
+echo "Starting Minikube cluster..."
+minikube start
 
 echo "Checking Kubernetes cluster..."
 kubectl get nodes
@@ -53,9 +58,11 @@ kubectl rollout status deployment/nexus --timeout=300s
 kubectl rollout status deployment/webapp --timeout=300s
 
 echo "Verifying Kubernetes resources..."
+kubectl get configmap
 kubectl get deployments
 kubectl get pods
 kubectl get svc
+kubectl get pv
 kubectl get pvc
 
 echo "Testing application..."
@@ -69,5 +76,7 @@ curl --fail http://$(minikube ip):30080/actuator/health
 echo
 
 echo "Deployment completed successfully!"
+
+
 
 
